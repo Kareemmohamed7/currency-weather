@@ -90,7 +90,7 @@ export function FavoritesPage() {
                       type="button"
                       onClick={() => togglePair(row.pair)}
                       aria-label={`حذف ${row.pair} من المفضلة`}
-                      className="ms-auto grid size-7 place-items-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
+                      className="ms-auto grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                     >
                       <Trash2 className="size-3.5" />
                     </button>
@@ -170,7 +170,7 @@ export function FavoritesPage() {
                     type="button"
                     onClick={() => toggleCity(city)}
                     aria-label={`حذف ${city.name} من المفضلة`}
-                    className="grid size-7 place-items-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 group-hover:opacity-100"
+                    className="grid size-7 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive focus-visible:opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
                   >
                     <Trash2 className="size-3.5" />
                   </button>
