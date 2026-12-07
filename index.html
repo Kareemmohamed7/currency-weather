@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عملات وطقس</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>عملات وطقس</h1>
+  <nav class="tabs">
+    <button class="tab on" data-tab="currency">العملات</button>
+    <button class="tab" data-tab="weather">الطقس</button>
+    <button class="tab" data-tab="favs">المفضلة</button>
+  </nav>
+</header>
+<main>
+<section id="currency" class="panel on">
+  <div class="row">
+    <div class="card conv">
+      <h3>محوّل العملات · أسعار حية</h3>
+      <div class="in"><input id="amount" type="number" min="0" value="100" inputmode="decimal"><select id="from"></select></div>
+      <button id="swap" class="swap" title="عكس">⇅ <span id="rateLine">...</span></button>
+      <div class="in"><output id="result">...</output><select id="to"></select></div>
+      <div class="row-actions"><button id="favPair" class="ghost">☆ أضف الزوج للمفضلة</button><small id="updated"></small></div>
+    </div>
+    <div class="card chartcard">
+      <h3 id="chartTitle">سعر الصرف</h3>
+      <div class="pills" id="ranges"><button class="pill" data-r="7">أسبوع</button><button class="pill on" data-r="30">شهر</button><button class="pill" data-r="365">سنة</button></div>
+      <div id="chart" class="chart"><div class="loading">جاري التحميل...</div></div>
+      <div class="stats" id="chartStats"></div>
+    </div>
+  </div>
+  <div class="card"><h3>أسعار مقابل <span id="baseName">الجنيه المصري</span></h3><div id="table"></div></div>
+</section>
+
+<section id="weather" class="panel">
+  <div class="card search">
+    <form id="cityForm"><input id="cityInput" placeholder="ابحث عن مدينة... (القاهرة، دبي، الرياض)" autocomplete="off"><button class="primary">بحث</button></form>
+    <div id="cityResults" class="results"></div>
+    <div class="pills" id="quick"></div>
+  </div>
+  <div class="row">
+    <div class="card now" id="now"><div class="loading">جاري التحميل...</div></div>
+    <div class="card"><h3>كل ساعة (24 ساعة)</h3><div id="hourly" class="hourly"></div></div>
+  </div>
+  <div class="card"><h3>توقعات 7 أيام</h3><div id="daily" class="daily"></div></div>
+</section>
+
+<section id="favs" class="panel">
+  <div class="card"><h3>أزواج العملات المفضلة</h3><div id="favPairs"></div></div>
+  <div class="card"><h3>المدن المفضلة</h3><div id="favCities"></div></div>
+</section>
+</main>
+<footer>الأسعار من open.er-api.com و currency-api · الطقس من Open-Meteo</footer>
+<script src="app.js"></script>
+</body>
+</html>
