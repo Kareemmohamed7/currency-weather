@@ -77,7 +77,7 @@ export function CurrentWeather() {
   ]
 
   return (
-    <Card className="relative min-w-0 overflow-hidden">
+    <Card className="relative min-w-0 gap-4 overflow-hidden">
       <div aria-hidden className={cn("pointer-events-none absolute inset-0 bg-gradient-to-bl", weatherGradient(data.current.weatherCode, data.current.isDay))} />
 
       <CardHeader className="relative">
@@ -144,7 +144,6 @@ export function CurrentWeather() {
           </div>
         ))}
       </div>
-      <div className="h-5" />
     </Card>
   )
 }

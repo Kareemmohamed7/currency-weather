@@ -96,33 +96,33 @@ export function FavoritesPage() {
                     </button>
                   </div>
 
-                  <div>
-                    <p className="num text-xl font-extrabold tracking-tight">{formatRate(row.rate)}</p>
-                    <p className="num text-[11px] text-muted-foreground">
-                      <bdi dir="ltr">
-                        1 {row.base} = {formatRate(row.rate)} {row.quote}
-                      </bdi>
-                    </p>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-2">
-                    {row.change === null ? (
-                      <span className="text-[11px] text-muted-foreground">مفيش تغير متاح</span>
-                    ) : (
-                      <span
-                        className={cn(
-                          "inline-flex items-center gap-1 text-[11px] font-bold",
-                          row.change >= 0 ? "text-positive" : "text-negative"
-                        )}
-                      >
-                        {row.change >= 0 ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />}
-                        <span className="num">{formatPercent(row.change)}</span>
-                        <span className="font-normal text-muted-foreground">أمس</span>
-                      </span>
-                    )}
-                    <Button variant="ghost" size="sm" onClick={() => openPair(row.base, row.quote)}>
-                      تحويل
-                    </Button>
+                  <div className="flex flex-wrap items-end justify-between gap-2">
+                    <div>
+                      <p className="num text-xl font-extrabold leading-none tracking-tight">{formatRate(row.rate)}</p>
+                      <p className="num mt-1 text-[11px] text-muted-foreground">
+                        <bdi dir="ltr">
+                          1 {row.base} = {formatRate(row.rate)} {row.quote}
+                        </bdi>
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {row.change === null ? (
+                        <span className="text-[11px] text-muted-foreground">—</span>
+                      ) : (
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-0.5 text-[11px] font-bold",
+                            row.change >= 0 ? "text-positive" : "text-negative"
+                          )}
+                        >
+                          {row.change >= 0 ? <TrendingUp className="size-3.5" /> : <TrendingDown className="size-3.5" />}
+                          <bdi dir="ltr" className="num">{formatPercent(row.change)}</bdi>
+                        </span>
+                      )}
+                      <Button variant="outline" size="sm" onClick={() => openPair(row.base, row.quote)}>
+                        تحويل
+                      </Button>
+                    </div>
                   </div>
                 </motion.div>
               ))}
