@@ -1,49 +1,25 @@
-# عملات وطقس · Currency & Weather
+# Currency & Weather Dashboard
 
-تطبيق واجهة أمامية عربي (RTL) لتحويل العملات ومتابعة الطقس في أي مدينة، مبني بـ **React 19 + Vite + Tailwind CSS v4** ومكوّنات **shadcn/ui** وأيقونات **Lucide** وحركات خفيفة بـ **Motion**. البيانات من واجهات مجانية بدون مفاتيح، وكل شيء يعمل بدون سيرفر.
+Currency converter with charts plus a weather dashboard (24-hour and 7-day forecasts), built on free public APIs. React 19 + TypeScript + Vite + Tailwind.
 
-## المزايا
+![Currency & Weather Dashboard preview](docs/preview.png)
 
-- **تحويل العملات**: أكثر من 160 عملة، بحث بالاسم أو الكود، عكس سريع، وحفظ الأزواج في المفضلة.
-- **رسم بياني**: حركة سعر الصرف خلال أسبوع / شهر / سنة مع أعلى وأقل قيمة ونسبة التغير.
-- **جدول الأسعار**: أسعار كل العملات مقابل عملة أساسية تختارها، مع التغير خلال 24 ساعة.
-- **الطقس**: بحث عن أي مدينة، الطقس الآن، تفاصيل (الرياح، الرطوبة، الضغط، الأشعة، الشروق والغروب)، توقعات 24 ساعة و7 أيام.
-- **المفضلة**: أزواج العملات والمدن المحفوظة، مع أسعارها الحالية.
-- **حالات واضحة**: تحميل (skeletons)، أخطاء مع إعادة المحاولة، ووضع بدون اتصال يعرض آخر بيانات محفوظة.
-- **الوضع الليلي** (فاتح / داكن / تلقائي)، وحفظ التفضيلات في `localStorage`.
-- خط **Cairo** مضمّن محليًا، وتصميم متجاوب على 1400 / 786 / 600 / 430 / 360.
+**Live:** https://currency-weather.vercel.app
 
-## التشغيل
+## What it does
+
+- Live exchange rates for 160+ currencies
+- Rate chart with 1-week, 1-month and 1-year ranges
+- Weather with hourly and 7-day forecasts
+- Arabic RTL interface, light and dark themes
+
+## Stack
+
+`React 19` · `TypeScript` · `Vite` · `Tailwind CSS` · `Open-Meteo`
+
+## Run locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # نسخة الإنتاج في dist/
-npm run preview  # معاينة نسخة الإنتاج
+npm run dev
 ```
-
-## مصادر البيانات (مجانية بدون مفتاح)
-
-| البيانات | المصدر |
-| --- | --- |
-| أسعار الصرف الحالية | [open.er-api.com](https://open.er-api.com) |
-| الأسعار التاريخية للرسم البياني | [currency-api على jsDelivr](https://github.com/fawazahmed0/exchange-api) |
-| الطقس والبحث عن المدن | [Open-Meteo](https://open-meteo.com) |
-
-## البنية
-
-```
-src/
-  components/
-    ui/          # مكوّنات shadcn/ui (button, card, sheet, popover, command …)
-    currency/    # المحوّل، الرسم البياني، جدول الأسعار، منتقي العملة
-    weather/     # البحث، الطقس الحالي، الساعات، توقعات الأسبوع
-  lib/           # الوصول للـAPI، التخزين، التنسيق العربي، حالة التطبيق
-  pages/         # العملات · الطقس · المفضلة
-  hooks/         # الثيم والاتصال بالإنترنت
-```
-
-## ملاحظات
-
-- لا يوجد باك اند ولا قاعدة بيانات: التفضيلات وآخر البيانات محفوظة في `localStorage`.
-- شريط التنقل العلوي يظهر من 787px وأعلى، وأقل من ذلك يتحول إلى أيقونة قائمة تفتح درجًا جانبيًا.
